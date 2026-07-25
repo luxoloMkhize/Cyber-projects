@@ -1,0 +1,40 @@
+# Image Encryption Tool
+
+A Python-based tool that encrypts and decrypts images using pixel manipulation techniques. This program demonstrates basic cryptographic concepts through visual image processing.
+
+# Features
+
+- *XOR Encryption*: Applies bitwise XOR operation to each pixel using a secret key
+- *Pixel Swapping*: Rearranges pixels by reversing their order
+- *Dual Interface*: Command-line menu system with optional GUI file browser
+- *Format Support*: Works with PNG, JPG, JPEG, BMP, and GIF images
+- *Reversible Operations*: Both encryption methods are fully reversible
+
+## How It Works
+
+# XOR Encryption Method
+1. The image is loaded and converted to a numpy array of pixel values
+2. Each pixel value undergoes XOR operation with a user-defined key
+3. XOR is mathematically reversible: (pixel ⊕ key) ⊕ key = original pixel
+4. The same operation both encrypts and decrypts
+
+# Pixel Swap Method
+1. The image pixels are read in their original order
+2. A new image is created with pixels placed in reverse order
+3. Position (i,j) is mapped to (width-1-i, height-1-j)
+4. Running the same operation twice restores the original image
+
+# Installation
+
+#Requirements
+- Python 3.6 or higher
+- Required libraries: Pillow, numpy
+
+#Setup
+```bash
+# Install required packages
+pip install Pillow numpy
+
+# Clone or download the program files
+# Navigate to program directory
+cd ImageEncryptionTool

@@ -1,0 +1,88 @@
+# Network Packet Analyzer
+
+A Python-based network packet sniffer and analyzer tool for educational purposes. This tool captures and analyzes network packets in real-time, displaying information such as source/destination IP addresses, protocols, ports, and more.
+
+## IMPORTANT DISCLAIMER
+
+**This tool is for EDUCATIONAL PURPOSES ONLY!**
+- Only use on networks you OWN or have EXPLICIT PERMISSION to monitor
+- Unauthorized packet sniffing is ILLEGAL and UNETHICAL
+- Respect privacy and applicable laws in your jurisdiction
+- The author is not responsible for misuse of this tool
+
+## Features
+
+- **Real-time packet capture** - Live monitoring of network traffic
+- **Protocol analysis** - Identifies TCP, UDP, ICMP packets
+- **IP tracking** - Shows source and destination IP addresses
+- **Port information** - Displays source/destination ports for TCP/UDP
+- **MAC addresses** - Shows hardware addresses of communicating devices
+- **Packet logging** - Saves captured data to log files
+- **Statistics** - Protocol distribution and traffic analysis
+
+##  Files in This Project
+
+| File | Description | Status |
+|------|-------------|--------|
+| `scapy_sniffer_fixed.py` | WORKING version using Scapy library | ✅ Use this |
+| `networkpacketanalyzer.py` | Original raw socket version (requires admin) | 📚 Reference only |
+
+##  Requirements
+
+- Python 3.6 or higher
+- Scapy library
+- Windows/Linux/MacOS
+- Administrator/root privileges (for raw packet capture)
+
+##  Installation
+
+### Step 1: Install Python
+Download and install Python from [python.org](https://www.python.org/downloads/)
+- **IMPORTANT**: Check "Add Python to PATH" during installation
+
+### Step 2: Install Required Library
+Open PowerShell/Terminal and run:
+```bash
+pip install scapy
+
+## How to Run
+
+
+-C:\Users\YourName\Desktop\PacketAnalyzer\
+
+
+### Run the Scapy sniffer:
+
+
+-python scapy_sniffer_fixed.py
+
+
+###Follow the menu prompts:
+
+
+============================================================
+OPTIONS
+============================================================
+1. Start Sniffing
+2. View Log
+3. Clear Log
+4. Exit
+
+Choice: 1
+
+### Confirm when prompted:
+
+-Continue? (yes/no): yes
+
+### Watch packets appear in real-time
+
+-[2024-01-15 14:30:25] Packet #1
+  IP: 192.168.1.100 -> 142.250.185.46 | TCP
+  TCP Port: 54321 -> 443
+
+[2024-01-15 14:30:25] Packet #2
+  IP: 142.250.185.46 -> 192.168.1.100 | TCP
+  TCP Port: 443 -> 54321
+
+### Press Ctrl+C to stop sniffing
+### View saved logs by choosing option 2 from the menu
