@@ -1,0 +1,61 @@
+# keylogger.py — Code Review Notes
+
+## Purpose (as stated in the code)
+Comments and print statements in the file describe it as an educational
+demonstration of keystroke logging, intended only for systems the user
+owns or has explicit permission to monitor.
+
+## Class structure
+
+### `SimpleKeylogger`
+Base implementation.
+
+- `__init__(self, log_file="keylog.txt")` — stores the output path.
+- `on_press(self, key)` — callback fired by `pynput` on every keypress.
+  Timestamps the event, distinguishes printable characters from special
+  keys (arrows, function keys, etc.), appends a line to the log file,
+  and prints the key to the console.
+- `on_release(self, key)` — callback fired on key release. Returning
+  `False` here stops the `pynput` listener; wired to the Esc key.
+- `start(self)` — prints a disclaimer, asks for a yes/no permission
+  confirmation via `input()`, then opens a `pynput.keyboard.Listener`
+  and blocks on `listener.join()` until Esc is pressed.
+- `show_summary(self)` — after the listener stops, reads the log file
+  back and prints a count of entries plus the last five lines.
+
+### `EducationalKeylogger(SimpleKeylogger)`
+Subclass adding constraints on top of the base behaviour.
+
+- Adds a `username`, a `consent_given` flag, and a `max_duration`
+  (60 seconds).
+- `get_consent(self)` — prints a short consent form (purpose, duration,
+  what the tool will and won't do) and requires an explicit yes.
+- `start_with_consent(self)` — if consent is given, starts a
+  `threading.Timer` that calls `auto_stop` after `max_duration`
+  seconds, then calls the parent class's `start()`.
+- `auto_stop(self)` — force-exits the process with `os._exit(0)` once
+  the timer fires, regardless of listener state.
+
+### `main()`
+A `while True:` console menu offering five options: run the basic
+logger, run the consent-gated logger, view the log file, clear the
+log file, or exit. Standard `if/elif` dispatch on `input()`.
+
+## Design observations
+- Both logging paths write only to a local file — there is no network
+  code, so nothing in this script transmits data externally.
+- The subclass pattern cleanly separates "raw capture capability"
+  (`SimpleKeylogger`) from "capability plus safeguards" (consent gate,
+  time limit, disclosure) in `EducationalKeylogger`.
+- `auto_stop`'s use of `os._exit(0)` bypasses normal cleanup (no
+  `finally` blocks, no flushing beyond what's already been written per
+  keystroke) — worth flagging as a rough edge in review.
+- Error handling in `on_press` is a broad `except Exception`, which
+  will silently swallow unexpected key-object shapes rather than
+  surfacing them.
+
+## Known issue at last inspection
+Running the script raised `ModuleNotFoundError: No module named
+'pynput'` — the `pynput` dependency was not present in the Python
+environment used. This is an environment/dependency issue rather than
+a defect in the code's logic.
